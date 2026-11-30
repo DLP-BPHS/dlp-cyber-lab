@@ -59,9 +59,8 @@ Discuss common warning signs, emotional manipulation, and safe responses.
 - Final takeaways
 
 ### Materials
-- SAFE and SUSPICIOUS cards
-- Scenario cards
-- Presentation slides
+- Can you spot the scam game
+- Presentation slides/ slideshowday2 (https://gamma.app/docs/slideshowday2-i9ij82myyakihvp)
 - Pre- and post-assessment forms
 
 **Main Takeaway: STOP. THINK. VERIFY.**
