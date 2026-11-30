@@ -11,5 +11,4 @@ Students work in teams and choose SAFE or SUSPICIOUS for each scenario. The game
 15 scenarios → Final Boss → short teaching/review.
 
 ## GitHub
-Upload `index.html` into a folder such as `cybersecurity-threats/`.
 Enable GitHub Pages if you want a shareable live version.
