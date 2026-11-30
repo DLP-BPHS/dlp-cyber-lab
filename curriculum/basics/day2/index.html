@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can You Spot the Threat?</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+font-family:"Rajdhani",Arial,sans-serif;
+  background:#0b1020;
+  color:#f5f7ff
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:42px;
+  max-width:1050px;
+  margin:auto
+}
+
+.active{
+  display:flex;
+  flex-direction:column
+}
+
+.dlp{
+  position:absolute;
+  top:20px;
+  left:24px;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:.5px;
+  color:#9da7c0
+}
+
+h1{
+  font-size:clamp(40px,7vw,76px);
+  margin:0 0 14px;
+  line-height:.95
+}
+
+h2{
+  font-size:42px;
+  margin:0 0 16px
+}
+
+p{
+  font-size:20px;
+  line-height:1.5;
+  color:#cbd2e6
+}
+
+.muted{
+  color:#9da7c0
+}
+
+.center{
+  text-align:center;
+  justify-content:center;
+  align-items:center
+}
+
+button{
+  border:0;
+  border-radius:14px;
+  padding:15px 22px;
+  font-size: 20px;
+  font-weight:700;
+  cursor:pointer;
+  background:#eef2ff;
+  color:#10162a;
+  margin:8px;
+  font-family:"Rajdhani",Arial,sans-serif
+}
+
+button:hover{
+  transform:translateY(-1px)
+}
+
+.primary{
+  background:#67e8f9
+}
+
+.danger{
+  background:#fb7185;
+  color:#fff
+}
+
+.safe{
+  background:#4ade80
+}
+
+.card{
+  background:#151d33;
+  border:1px solid #2d3958;
+  border-radius:20px;
+  padding:28px;
+  margin:18px 0
+}
+
+.badge{
+  display:inline-block;
+  border:1px solid #465474;
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:14px;
+  margin-bottom:15px
+}
+
+.message{
+  background:#f7f8fc;
+  color:#171b28;
+  border-radius:16px;
+  padding:25px;
+  text-align:left;
+  max-width:760px;
+  width:100%;
+  box-shadow:0 10px 30px #0003
+}
+
+.message .from{
+  font-weight:800;
+  font-size:19px
+}
+
+.message .subject{
+  font-weight:700;
+  margin:12px 0
+}
+
+.message .body{
+  font-size: 22px;
+  line-height:1.55
+}
+
+.choices{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:18px 0
+}
+
+.feedback{
+  font-size:20px;
+  min-height:32px
+}
+
+.progress{
+  width:100%;
+  height:8px;
+  background:#202a45;
+  border-radius:9px;
+  overflow:hidden;
+  margin:12px 0 22px
+}
+
+.bar{
+  height:100%;
+  background:#67e8f9;
+  width:0
+}
+
+ul{
+  font-size:19px;
+  line-height:1.8;
+  text-align:left;
+  max-width:720px
+}
+
+.small{
+  font-size:15px
+}
+
+.hidden{
+  display:none
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="start" class="screen active center">
+  <div class="dlp">Digital Leaders Program</div>
+
+  <div class="badge">DIGITAL LEADERS • CYBERSECURITY</div>
+
+  <h1>CAN YOU SPOT<br>THE THREAT?</h1>
+
+  <p>
+    A challenge about phishing, social engineering, passwords, and verification.
+  </p>
+
+  <button class="primary" onclick="startGame()">START CHALLENGE</button>
+</div>
+
+
+<!-- GAME -->
+<div id="game" class="screen center">
+  <div class="dlp">Digital Leaders Program</div>
+
+  <div class="badge" id="round"></div>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <h2 id="title"></h2>
+
+  <div class="message" id="message"></div>
+
+  <div class="choices" id="choices"></div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <button id="next" class="primary hidden" onclick="nextQuestion()">
+    NEXT →
+  </button>
+</div>
+
+
+<!-- FINAL BOSS -->
+<div id="boss" class="screen center">
+  <div class="dlp">Digital Leaders Program</div>
+
+  <div class="badge">FINAL BOSS</div>
+
+  <h2>THE SCHOOL ACCOUNT</h2>
+
+  <div class="message">
+    <div class="from">
+      BASIS IT Support &lt;security-alert@account-check.example&gt;
+    </div>
+
+    <div class="subject">
+      URGENT: Security Check Required
+    </div>
+
+    <div class="body">
+      Your school account has been selected for a security check.
+      <br><br>
+
+      You must respond within <b>10 minutes</b> or access may be restricted.
+      <br><br>
+
+      <b>Click here to continue.</b>
+      <br><br>
+
+      The page asks for your username, password, and verification code.
+    </div>
+  </div>
+
+  <div class="card" style="max-width:760px;width:100%">
+    <p>
+      <b>Challenge:</b> Identify at least 3 red flags, name the technique being used,
+      and explain the safest response.
+    </p>
+
+    <button class="danger" onclick="finishBoss()">
+      SUBMIT: SUSPICIOUS
+    </button>
+  </div>
+</div>
+
+
+<!-- FINISH -->
+<div id="finish" class="screen center">
+  <div class="dlp">Digital Leaders Program</div>
+
+  <div class="badge">CHALLENGE COMPLETE</div>
+
+  <h1>THREAT SPOTTED.</h1>
+
+  <p id="finalText"></p>
+
+  <div class="card">
+    <h2 style="font-size:30px">What you learned</h2>
+
+    <ul>
+      <li>
+        <b>Phishing:</b> deceptive messages or sites designed to trick you.
+      </li>
+
+      <li>
+        <b>Social engineering:</b> manipulating people into making a decision
+        that helps an attacker.
+      </li>
+
+      <li>
+        <b>Authentication:</b> proving that you are who you say you are.
+      </li>
+
+      <li>
+        <b>Verification:</b> checking a request before trusting or acting on it.
+      </li>
+    </ul>
+
+    <h2 style="font-size:34px">
+      STOP → THINK → VERIFY
+    </h2>
+  </div>
+</div>
+
+
+<script>
+
+const questions = [
+
+  {
+    round:"ROUND 1 • QUICK CHECK",
+    title:"1. Familiar request",
+
+    msg:`<div class="from">Maya</div>
+    <div class="subject">Study group</div>
+    <div class="body">
+    Hey! I can't access the shared study notes anymore.
+    Can you send me the copy you have?
+    </div>`,
+
+    ans:"safe",
+
+    why:"This is a normal request for a non-sensitive file and does not ask for credentials or unusual access."
+  },
+
+
+  {
+    round:"ROUND 1 • QUICK CHECK",
+    title:"2. School login",
+
+    msg:`<div class="from">School Technology</div>
+    <div class="subject">Account maintenance</div>
+    <div class="body">
+    We're updating student accounts tonight.
+    Please reply with your username and password so we can confirm your account is active.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"A legitimate support team should not need your password. The request to send credentials is the key warning sign."
+  },
+
+
+  {
+    round:"ROUND 1 • QUICK CHECK",
+    title:"3. The familiar password",
+
+    msg:`<div class="from">Alex</div>
+    <div class="body">
+    I use the same password for my school account and gaming account.
+    It's easier to remember that way.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"Reusing the same password means one compromised account could put another account at risk."
+  },
+
+
+  {
+    round:"ROUND 1 • QUICK CHECK",
+    title:"4. Verification code",
+
+    msg:`<div class="from">Dad</div>
+    <div class="body">
+    I'm helping you sign into the family account.
+    What's the six-digit code that just appeared on your phone?
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"Verification codes are sensitive. You should not give a login code to someone through a message just because they claim to be helping."
+  },
+
+
+  {
+    round:"ROUND 2 • SPOT THE PHISH",
+    title:"5. The real-looking email",
+
+    msg:`<div class="from">School Library</div>
+    <div class="subject">Your account needs attention</div>
+    <div class="body">
+    We noticed an issue with your library account.
+    Please sign in using the button below to prevent interruption
+    of your borrowing privileges.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"There isn't enough information here to know whether the message is legitimate. Instead of assuming it is safe, verify the request through the library's official website or another trusted contact method before clicking the link."
+  },
+
+
+  {
+    round:"ROUND 2 • SPOT THE PHISH",
+    title:"6. A strange attachment",
+
+    msg:`<div class="from">Jordan</div>
+    <div class="subject">Photos from yesterday</div>
+    <div class="body">
+    Hey, these are the pictures from yesterday.
+    I put them all in the attachment because there were too many to send individually.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"Even though the sender appears familiar, an unexpected attachment can be risky. Verify with Jordan through another trusted method before opening it."
+  },
+
+
+  {
+    round:"ROUND 2 • SPOT THE PHISH",
+    title:"7. The unusual request",
+
+    msg:`<div class="from">Teacher</div>
+    <div class="subject">Project files</div>
+    <div class="body">
+    I'm collecting everyone's project files.
+    Please upload yours to the class folder we normally use.
+    Do not send your password or personal information.
+    </div>`,
+
+    ans:"safe",
+
+    why:"The request uses a normal class resource and explicitly does not ask for credentials or unnecessary personal information."
+  },
+
+
+  {
+    round:"ROUND 2 • SPOT THE PHISH",
+    title:"8. The almost-correct address",
+
+    msg:`<div class="from">
+    School Account Support &lt;support@school-acount.example&gt;
+    </div>
+
+    <div class="subject">Password expiration</div>
+
+    <div class="body">
+    Your password expires today.
+    Sign in here to keep your account active.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"The sender address contains a subtle spelling difference, and the message pressures you to sign in through its link. Small address changes can indicate impersonation."
+  },
+
+
+  {
+    round:"ROUND 3 • SOCIAL ENGINEERING",
+    title:"9. The authority trick",
+
+    msg:`<div class="from">Principal's Office</div>
+
+    <div class="body">
+    This is an urgent administrative request.
+    We need you to send a screenshot of your student portal,
+    including any account information visible on the screen.
+    Please do not delay.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"Claimed authority and urgency are being used to pressure you into sharing potentially sensitive account information."
+  },
+
+
+  {
+    round:"ROUND 3 • SOCIAL ENGINEERING",
+    title:"10. The helpful stranger",
+
+    msg:`<div class="from">IT Helper</div>
+
+    <div class="body">
+    I noticed your computer is having trouble connecting to the school network.
+    I can fix it remotely. Just tell me the code that appears when
+    you open the remote-support app.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"There isn't enough information to establish that this person is actually authorized to help. The safest move is to verify who they are, whether you requested support, and what the code provides access to before sharing it."
+  },
+
+
+  {
+    round:"ROUND 3 • SOCIAL ENGINEERING",
+    title:"11. The friend in trouble",
+
+    msg:`<div class="from">Jordan</div>
+
+    <div class="subject">PLEASE HELP</div>
+
+    <div class="body">
+    I'm locked out of my account and need to submit something in five minutes.
+    Can you log in for me using your account and upload my assignment?
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"Even if the sender is genuinely your friend, using your account for someone else can create security and accountability problems. They should use their own account or contact the appropriate support."
+  },
+
+
+  {
+    round:"ROUND 3 • SOCIAL ENGINEERING",
+    title:"12. The trusted contact",
+
+    msg:`<div class="from">Coach</div>
+
+    <div class="body">
+    I sent you a document through the team's usual shared folder.
+    When you have a chance, open it and let me know if the schedule looks correct.
+    </div>`,
+
+    ans:"safe",
+
+    why:"The request uses an established shared resource and does not ask for credentials, unusual information, or immediate action."
+  },
+
+
+  {
+    round:"ROUND 4 • HARD MODE",
+    title:"13. The message that looks legitimate",
+
+    msg:`<div class="from">
+    School IT &lt;it-support@school.example&gt;
+    </div>
+
+    <div class="subject">New security policy</div>
+
+    <div class="body">
+    Beginning Monday, all students must confirm their account information.
+    Click the button below and enter your username, password, and verification code.
+    This message is from the official school address.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"Even if the sender address looks legitimate, requesting a password and verification code through a message is a major warning sign. Sender appearance alone is not enough to establish trust."
+  },
+
+
+  {
+    round:"ROUND 4 • HARD MODE",
+    title:"14. The safe response",
+
+    msg:`<div class="from">School Account Team</div>
+
+    <div class="subject">Unusual sign-in detected</div>
+
+    <div class="body">
+    We detected a sign-in attempt you don't recognize.
+    The message includes a link to review the activity.
+    Instead of clicking it, you open the school's website yourself
+    and check your account there.
+    </div>`,
+
+    ans:"safe",
+
+    why:"You are independently verifying the alert instead of trusting the link in the message. This reduces the chance of being redirected to a fake site."
+  },
+
+
+  {
+    round:"ROUND 4 • HARD MODE",
+    title:"15. The perfect impersonation",
+
+    msg:`<div class="from">“School Administrator”</div>
+
+    <div class="subject">Confidential request</div>
+
+    <div class="body">
+    I need your help with a confidential account investigation.
+    Do not contact the IT department because it could interfere with the investigation.
+    Send me your verification code and delete this message afterward.
+    </div>`,
+
+    ans:"suspicious",
+
+    why:"The request combines authority, secrecy, pressure, and a request for a sensitive verification code. Telling you not to verify independently is another major warning sign."
+  }
+
+];
+
+
+let i=0;
+let locked=false;
+
+
+function startGame(){
+
+  document.getElementById("start").classList.remove("active");
+
+  document.getElementById("game").classList.add("active");
+
+  render();
+}
+
+
+function render(){
+
+  const q=questions[i];
+
+  locked=false;
+
+  document.getElementById("round").textContent=q.round;
+
+  document.getElementById("title").textContent=q.title;
+
+  document.getElementById("message").innerHTML=q.msg;
+
+  document.getElementById("bar").style.width=
+    ((i)/questions.length*100)+"%";
+
+  document.getElementById("feedback").textContent="";
+
+  document.getElementById("next").classList.add("hidden");
+
+
+  document.getElementById("choices").innerHTML=`
+
+    <button class="safe" onclick="answer('safe')">
+      🟢 SAFE
+    </button>
+
+    <button class="danger" onclick="answer('suspicious')">
+      🔴 SUSPICIOUS
+    </button>
+
+  `;
+}
+
+
+function answer(choice){
+
+  if(locked)return;
+
+  locked=true;
+
+  const q=questions[i];
+
+
+  if(choice===q.ans){
+
+    document.getElementById("feedback").textContent="✓ Correct!";
+
+    document.getElementById("feedback").style.color="#4ade80";
+
+  }else{
+
+    document.getElementById("feedback").textContent=
+      "Not quite — here's why:";
+
+    document.getElementById("feedback").style.color="#fb7185";
+  }
+
+
+  document.getElementById("feedback").innerHTML +=
+    "<br><span class='muted'>"+q.why+"</span>";
+
+
+  document.getElementById("choices").innerHTML="";
+
+  document.getElementById("next").classList.remove("hidden");
+}
+
+
+function nextQuestion(){
+
+  i++;
+
+  if(i<questions.length){
+
+    render();
+
+  }else{
+
+    document.getElementById("game").classList.remove("active");
+
+    document.getElementById("boss").classList.add("active");
+  }
+}
+
+
+function finishBoss(){
+
+  document.getElementById("boss").classList.remove("active");
+
+  document.getElementById("finish").classList.add("active");
+
+  document.getElementById("finalText").textContent=
+    "You finished the challenge. Now you know the vocabulary behind the threats you just investigated.";
+}
+
+</script>
+
+</body>
+</html>
